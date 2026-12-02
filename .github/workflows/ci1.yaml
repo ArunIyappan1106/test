@@ -23,6 +23,7 @@ jobs:
           REF: ${{ github.ref }}
           SHA: ${{ github.sha }}
           BASE_REF: ${{ github.base_ref }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
 
         run: |
           echo "=========================================="
@@ -37,4 +38,5 @@ jobs:
           echo "Base Ref         : $BASE_REF"
           echo "Head Repository  : $HEAD_REPOSITORY"
           echo "Base Repository  : $BASE_REPOSITORY"
+          echo "ISSUE_NUMBER     : $ISSUE_NUMBER"
           echo "=========================================="
