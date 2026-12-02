@@ -29,6 +29,7 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
           HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
           BASE_REPOSITORY: ${{ github.event.pull_request.base.repo.full_name }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
 
         run: |
           echo "=========================================="
@@ -43,4 +44,5 @@ jobs:
           echo "Base Ref         : $BASE_REF"
           echo "Head Repository  : $HEAD_REPOSITORY"
           echo "Base Repository  : $BASE_REPOSITORY"
+          echo "ISSUE_NUMBER     : $ISSUE_NUMBER"
           echo "=========================================="
