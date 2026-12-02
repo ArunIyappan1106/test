@@ -2,7 +2,8 @@
 name: Concurrency Debug Issue_Comment
 
 on:
-  issue_comment: [created]
+  issue_comment: 
+    types: [created]
 
 permissions:
   contents: read
@@ -13,8 +14,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
 
       - name: Display GitHub References
         env:
@@ -22,11 +21,8 @@ jobs:
           HEAD_REF: ${{ github.head_ref }}
           REF_NAME: ${{ github.ref_name }}
           REF: ${{ github.ref }}
-          HEAD_SHA: ${{ github.head_sha }}
           SHA: ${{ github.sha }}
           BASE_REF: ${{ github.base_ref }}
-          HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
-          BASE_REPOSITORY: ${{ github.event.pull_request.base.repo.full_name }}
 
         run: |
           echo "=========================================="
