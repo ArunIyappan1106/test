@@ -1,1 +1,55 @@
 
+name: Automatic Stale PR Cleanup
+
+on:
+  schedule:
+    # Run daily at 7:00 AM IST (1:30 AM UTC) 30 1 * * *'
+    - cron: '30 7 * * *'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  close-stale-prs:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Mark and close stale PRs
+        uses: actions/stale@v11
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          debug-only: true
+          # Disable issue processing
+          days-before-issue-stale: -1
+          days-before-issue-close: -1
+
+          # PR inactivity configuration
+          days-before-pr-stale: 2
+          days-before-pr-close: 3
+
+          # Labels
+          stale-pr-label: "stale"
+          close-pr-label: "auto-closed"
+
+          # Exempt PRs carrying these labels
+          exempt-pr-labels: "keep-open,do-not-close"
+
+          # Remove stale label when PR is updated/commented
+          remove-pr-stale-when-updated: true
+
+          # Notifications
+          stale-pr-message: |
+            This PR has been inactive for 20 days.
+            It will be automatically closed after another 10 days
+            of inactivity. Please update the PR if it is still required.
+
+          close-pr-message: |
+            This PR has been automatically closed due to inactivity.
+
+          # Keep PR branches
+          delete-branch: false
+
