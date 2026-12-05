@@ -22,7 +22,6 @@ jobs:
         uses: actions/stale@v11
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
-          debug-only: true
           # Disable issue processing
           days-before-issue-stale: -1
           days-before-issue-close: -1
