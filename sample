@@ -1,1 +1,3 @@
-aws s3 ls s3://arun-s3-destination/ --recursive | awk '$4 !~ /^final-reports\// {count++} END {print count}
+aws s3 ls s3://arun-s3-destination/ --recursive | awk '$4 !~ /^final-reports\// {count++} END {print count}.
+
+update branch
